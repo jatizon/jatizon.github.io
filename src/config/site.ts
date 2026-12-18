@@ -21,6 +21,10 @@ export const site = {
     en: "Computer Engineering student at ITA · automation and backend engineering.",
     pt: "Estudante de Engenharia da Computação no ITA · automação e engenharia backend.",
   },
+  objective: {
+    en: "Open to software engineering internship opportunities in 2027.",
+    pt: "Buscando oportunidades de estágio em engenharia de software para 2027.",
+  },
   githubUser: "jatizon",
   location: {
     en: "São José dos Campos, SP — Brazil",
@@ -78,7 +82,7 @@ export const site = {
     {
       role: { en: "Junior Automation Engineer", pt: "Engenheiro de Automação Júnior" },
       organization: "NG.CASH",
-      period: "2026",
+      period: { en: "Apr — Aug 2026", pt: "abr — ago/2026" },
       summary: {
         en: "Software and automation for internal processes: Python integrations between systems and APIs, data processing and internal tooling, built with modularization, tests and versioning so the solutions stay reliable and maintainable.",
         pt: "Desenvolvimento de software e automação para processos internos: integrações em Python entre sistemas e APIs, processamento de dados e ferramentas internas, com modularização, testes e versionamento para manter as soluções confiáveis e de fácil manutenção.",
@@ -90,7 +94,7 @@ export const site = {
         en: "Kinea Investimentos (Itaú Unibanco Group)",
         pt: "Kinea Investimentos (Itaú Unibanco)",
       },
-      period: "2025 — 2026",
+      period: { en: "Oct 2025 — Apr 2026", pt: "out/2025 — abr/2026" },
       summary: {
         en: "Built a Python pipeline that replaced the manual monthly correction of 200 fund reports — PDF extraction and validation through Azure Document Analyzer, Blob Storage uploads, remote job orchestration, and LLM-assisted consistency checks across Private Equity, Risk and prior-month data.",
         pt: "Desenvolvimento de um pipeline em Python que substituiu a correção manual mensal de 200 relatórios de fundos — extração e validação de dados via Azure Document Analyzer, upload em Blob Storage, orquestração remota de jobs e verificações de consistência assistidas por LLM entre bases de Private Equity, Risco e meses anteriores.",
@@ -99,7 +103,7 @@ export const site = {
     {
       role: { en: "Teaching Assistant — Algorithms and Data Structures", pt: "Monitor — Algoritmos e Estruturas de Dados" },
       organization: "ITA",
-      period: "2025",
+      period: { en: "Aug — Nov 2025", pt: "ago — nov/2025" },
       summary: {
         en: "Automation tooling for grading labs: Python scripts that analyse student submissions, handle recurring errors and verify results automatically, cutting grading time and making the process more reliable.",
         pt: "Ferramentas de automação para correção de laboratórios: scripts em Python que analisam os códigos submetidos pelos alunos, tratam erros recorrentes e verificam resultados automaticamente, reduzindo o tempo de correção e aumentando a confiabilidade do processo.",
@@ -108,7 +112,7 @@ export const site = {
     {
       role: { en: "Summer Intern", pt: "Estagiário de Verão" },
       organization: "EMS",
-      period: "2025",
+      period: { en: "Jan — Feb 2025", pt: "jan — fev/2025" },
       summary: {
         en: "Intelligence, Pricing and Performance team. Prototyped an algorithm that converts monthly per-drug sales targets into per-store KPI goals, processing the underlying data with R and SQL.",
         pt: "Equipe de Inteligência, Preço e Performance. Prototipagem de um algoritmo que converte metas mensais de vendas por medicamento em objetivos de KPI por ponto de venda, com processamento dos dados em R e SQL.",
@@ -123,7 +127,11 @@ export const site = {
         pt: "Graduação em Engenharia da Computação",
       },
       school: "ITA — Instituto Tecnológico de Aeronáutica",
-      period: "2023 — 2027",
+      period: { en: "2023 — 2027", pt: "2023 — 2027" },
+      detail: {
+        en: "8 of 10 semesters completed · graduating Dec 2027",
+        pt: "8 de 10 semestres concluídos · formatura em dez/2027",
+      },
       logo: "/ita-emblem.png",
     },
   ] satisfies EducationItem[],

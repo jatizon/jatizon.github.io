@@ -37,6 +37,8 @@ function SidebarCard({ title, children }: { title: string; children: ReactNode }
 
 function EducationEntry({ item }: { item: EducationItem }) {
   const degree = useLocalized(item.degree);
+  const period = useLocalized(item.period);
+  const detail = useLocalized(item.detail ?? { en: "", pt: "" });
 
   return (
     <li>
@@ -53,7 +55,8 @@ function EducationEntry({ item }: { item: EducationItem }) {
         )}
       </p>
       <p className="mt-0.5 text-sm text-stone-300">{item.school}</p>
-      <p className="mt-1 text-xs text-stone-300">{item.period}</p>
+      <p className="mt-1 text-xs text-stone-300">{period}</p>
+      {detail && <p className="mt-0.5 text-xs text-stone-300">{detail}</p>}
     </li>
   );
 }
@@ -101,6 +104,7 @@ function AchievementsList() {
 
 export function Hero() {
   const tagline = useLocalized(site.tagline);
+  const objective = useLocalized(site.objective);
   const location = useLocalized(site.location);
   const { lang } = useLanguage();
   const t = useT();
@@ -132,6 +136,9 @@ export function Hero() {
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-300 sm:text-lg">
               {tagline}
+            </p>
+            <p className="mt-2 max-w-2xl text-base font-medium text-accent-soft">
+              {objective}
             </p>
             <p className="mt-2 text-sm text-stone-300">{location}</p>
 

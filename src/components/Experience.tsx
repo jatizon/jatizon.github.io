@@ -7,6 +7,7 @@ import { Section } from "./Section";
 function ExperienceEntry({ job }: { job: ExperienceItem }) {
   const role = useLocalized(job.role);
   const organization = useMaybeLocalized(job.organization);
+  const period = useLocalized(job.period);
   const summary = useLocalized(job.summary);
 
   return (
@@ -20,7 +21,7 @@ function ExperienceEntry({ job }: { job: ExperienceItem }) {
       <h3 className="font-display font-semibold">{role}</h3>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-sm font-medium text-accent-soft">{organization}</p>
-        <span className="text-xs whitespace-nowrap text-stone-300">{job.period}</span>
+        <span className="text-xs whitespace-nowrap text-stone-300">{period}</span>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-stone-300">{summary}</p>
     </li>
@@ -34,7 +35,7 @@ export function Experience() {
     <Section id="experience" title={t("experienceHeading")}>
       <ol className="mt-5 space-y-7 border-l border-stone-800 pl-6">
         {site.experience.map((job) => (
-          <ExperienceEntry key={`${job.role.en}-${job.period}`} job={job} />
+          <ExperienceEntry key={`${job.role.en}-${job.period.en}`} job={job} />
         ))}
       </ol>
     </Section>

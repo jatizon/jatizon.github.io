@@ -52,7 +52,8 @@ export interface ExperienceItem {
    * Group)" in English vs. just "(Itaú Unibanco)" in Portuguese).
    */
   organization: string | Localized;
-  period: string;
+  /** Localized because month abbreviations differ (e.g. "ago" vs "Aug"). */
+  period: Localized;
   summary: Localized;
 }
 
@@ -60,7 +61,9 @@ export interface EducationItem {
   degree: Localized;
   /** The institution's own name — kept as-is in both languages. */
   school: string;
-  period: string;
+  period: Localized;
+  /** Progress line, e.g. semesters completed and expected graduation. */
+  detail?: Localized;
   /** Path to the institution emblem in `public/`. */
   logo?: string;
 }
