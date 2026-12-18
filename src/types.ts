@@ -24,9 +24,11 @@ export interface RepoConfig {
   /** Repository name under `site.githubUser`. */
   slug: string;
   /** Override — wins over whatever GitHub returns. */
-  description?: string;
+  description?: Localized;
   /** Used only when GitHub has no description, or when the API is unreachable. */
-  fallbackDescription?: string;
+  fallbackDescription?: Localized;
+  /** Override — wins over GitHub's primary-language guess. */
+  language?: string;
   /** Optional nicer display name; defaults to a prettified slug. */
   title?: string;
 }
@@ -35,7 +37,7 @@ export interface RepoConfig {
 export interface Repo extends RepoConfig {
   title: string;
   url: string;
-  description?: string;
+  description?: Localized;
   language?: string;
   stars?: number;
   topics?: string[];
@@ -43,8 +45,7 @@ export interface Repo extends RepoConfig {
 }
 
 export interface ExperienceItem {
-  /** Job titles are proper nouns — not translated. */
-  role: string;
+  role: Localized;
   /**
    * A plain string when it reads the same in both languages; `Localized`
    * for the rare case where a qualifier changes (e.g. "(Itaú Unibanco

@@ -1,4 +1,5 @@
 import { useT } from "../i18n/strings";
+import { useMaybeLocalized } from "../i18n/useLanguage";
 import type { Repo } from "../types";
 import { ExternalLinkIcon, StarIcon } from "./icons";
 
@@ -18,6 +19,7 @@ const languageColors: Record<string, string> = {
 
 export function RepoCard({ repo }: { repo: Repo }) {
   const t = useT();
+  const description = useMaybeLocalized(repo.description ?? "");
 
   return (
     <article className="group relative flex h-full flex-col border border-stone-800 bg-stone-900 p-5 transition hover:border-accent/40">
@@ -41,29 +43,29 @@ export function RepoCard({ repo }: { repo: Repo }) {
             href={repo.homepage}
             target="_blank"
             rel="noreferrer noopener"
-            className="relative z-10 flex shrink-0 items-center gap-1 text-xs font-medium text-stone-400 underline underline-offset-4 transition hover:text-accent-soft"
+            className="relative z-10 flex shrink-0 items-center gap-1 text-xs font-medium text-stone-300 underline underline-offset-4 transition hover:text-accent-soft"
           >
             {t("liveBadge")}
             <ExternalLinkIcon className="h-3 w-3" />
           </a>
         ) : (
-          <ExternalLinkIcon className="h-4 w-4 shrink-0 text-stone-500 transition group-hover:text-accent-soft" />
+          <ExternalLinkIcon className="h-4 w-4 shrink-0 text-stone-300 transition group-hover:text-accent-soft" />
         )}
       </div>
 
-      {repo.description && (
-        <p className="mt-2 text-sm leading-relaxed text-stone-400">
-          {repo.description}
+      {description && (
+        <p className="mt-2 text-sm leading-relaxed text-stone-300">
+          {description}
         </p>
       )}
 
       {repo.topics && (
-        <p className="mt-3 text-xs text-stone-500">
+        <p className="mt-3 text-xs text-stone-300">
           {repo.topics.slice(0, 4).join(" · ")}
         </p>
       )}
 
-      <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-stone-400">
+      <div className="mt-auto flex items-center gap-4 pt-4 text-xs text-stone-300">
         {repo.language && (
           <span className="flex items-center gap-1.5">
             <span

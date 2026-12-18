@@ -17,7 +17,7 @@ export function Portfolio() {
           href={`https://github.com/${site.githubUser}?tab=repositories`}
           target="_blank"
           rel="noreferrer noopener"
-          className="text-sm text-stone-400 underline underline-offset-4 transition hover:text-accent-soft"
+          className="text-sm text-stone-300 underline underline-offset-4 transition hover:text-accent-soft"
         >
           {t("allRepositories")}
         </a>

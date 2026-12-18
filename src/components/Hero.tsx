@@ -52,8 +52,8 @@ function EducationEntry({ item }: { item: EducationItem }) {
           />
         )}
       </p>
-      <p className="mt-0.5 text-sm text-stone-400">{item.school}</p>
-      <p className="mt-1 text-xs text-stone-400">{item.period}</p>
+      <p className="mt-0.5 text-sm text-stone-300">{item.school}</p>
+      <p className="mt-1 text-xs text-stone-300">{item.period}</p>
     </li>
   );
 }
@@ -91,7 +91,7 @@ function AchievementEntry({ achievement }: { achievement: Achievement }) {
 
 function AchievementsList() {
   return (
-    <ul className="list-disc space-y-2 pl-4 text-sm text-stone-400 marker:text-accent-soft">
+    <ul className="list-disc space-y-3 border-l-2 border-accent-soft/60 pl-5 text-base font-medium text-stone-100 marker:text-accent-soft">
       {site.achievements.map((achievement: Achievement) => (
         <AchievementEntry key={achievement.text.en} achievement={achievement} />
       ))}
@@ -130,10 +130,10 @@ export function Hero() {
             >
               {site.name}
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-400 sm:text-lg">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-stone-300 sm:text-lg">
               {tagline}
             </p>
-            <p className="mt-2 text-sm text-stone-400">{location}</p>
+            <p className="mt-2 text-sm text-stone-300">{location}</p>
 
             <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
               <a
@@ -148,8 +148,9 @@ export function Hero() {
                 <a
                   key={social.label}
                   href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
+                  {...(social.href.startsWith("http")
+                    ? { target: "_blank", rel: "noreferrer noopener" }
+                    : {})}
                   className="text-stone-300 underline underline-offset-4 hover:text-accent-soft"
                 >
                   {social.label}

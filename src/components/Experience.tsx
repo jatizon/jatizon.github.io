@@ -5,6 +5,7 @@ import type { ExperienceItem } from "../types";
 import { Section } from "./Section";
 
 function ExperienceEntry({ job }: { job: ExperienceItem }) {
+  const role = useLocalized(job.role);
   const organization = useMaybeLocalized(job.organization);
   const summary = useLocalized(job.summary);
 
@@ -16,12 +17,12 @@ function ExperienceEntry({ job }: { job: ExperienceItem }) {
       />
       {/* The period rides with the organization so a long role title can
           wrap without leaving a gap beside it. */}
-      <h3 className="font-display font-semibold">{job.role}</h3>
+      <h3 className="font-display font-semibold">{role}</h3>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <p className="text-sm font-medium text-accent-soft">{organization}</p>
-        <span className="text-xs whitespace-nowrap text-stone-500">{job.period}</span>
+        <span className="text-xs whitespace-nowrap text-stone-300">{job.period}</span>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-stone-400">{summary}</p>
+      <p className="mt-2 text-sm leading-relaxed text-stone-300">{summary}</p>
     </li>
   );
 }
@@ -33,7 +34,7 @@ export function Experience() {
     <Section id="experience" title={t("experienceHeading")}>
       <ol className="mt-5 space-y-7 border-l border-stone-800 pl-6">
         {site.experience.map((job) => (
-          <ExperienceEntry key={`${job.role}-${job.period}`} job={job} />
+          <ExperienceEntry key={`${job.role.en}-${job.period}`} job={job} />
         ))}
       </ol>
     </Section>

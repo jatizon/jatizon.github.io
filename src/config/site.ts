@@ -11,9 +11,9 @@ import type {
  * Everything editable about this page lives here.
  * Adding a social network: push an entry below and make sure `icon` exists in
  * `src/components/icons.tsx`. Adding a project: push a slug to `repos` —
- * ordering on the page follows this array. Prose fields are `{ en, pt }` —
- * repo descriptions are the one exception, kept English-only on purpose (they
- * come straight from GitHub).
+ * ordering on the page follows this array. Prose fields are `{ en, pt }`,
+ * repo descriptions included — GitHub's own description field is
+ * English-only, so the localized text here wins over the API's.
  */
 export const site = {
   name: "José Alberto Tizon",
@@ -66,17 +66,17 @@ export const site = {
       icon: "github",
     },
     {
-      // Gmail's web compose, so the link opens a browser tab instead of
-      // whatever mail client the visitor's OS has registered for mailto:.
-      label: "Gmail",
-      href: "https://mail.google.com/mail/?view=cm&fs=1&to=tizon.josealberto@gmail.com",
-      icon: "gmail",
+      // Visible address + mailto:, so visitors can copy it or use any mail
+      // client instead of being forced into Gmail's web compose.
+      label: "tizon.josealberto@gmail.com",
+      href: "mailto:tizon.josealberto@gmail.com",
+      icon: "email",
     },
   ] satisfies SocialLink[],
 
   experience: [
     {
-      role: "Junior Automation Engineer",
+      role: { en: "Junior Automation Engineer", pt: "Engenheiro de Automação Júnior" },
       organization: "NG.CASH",
       period: "2026",
       summary: {
@@ -85,7 +85,7 @@ export const site = {
       },
     },
     {
-      role: "Intern",
+      role: { en: "Intern", pt: "Estagiário" },
       organization: {
         en: "Kinea Investimentos (Itaú Unibanco Group)",
         pt: "Kinea Investimentos (Itaú Unibanco)",
@@ -97,7 +97,7 @@ export const site = {
       },
     },
     {
-      role: "Teaching Assistant — Algorithms and Data Structures",
+      role: { en: "Teaching Assistant — Algorithms and Data Structures", pt: "Monitor — Algoritmos e Estruturas de Dados" },
       organization: "ITA",
       period: "2025",
       summary: {
@@ -106,7 +106,7 @@ export const site = {
       },
     },
     {
-      role: "Summer Intern",
+      role: { en: "Summer Intern", pt: "Estagiário de Verão" },
       organization: "EMS",
       period: "2025",
       summary: {
@@ -161,43 +161,62 @@ export const site = {
     },
   ] satisfies SkillGroup[],
 
-  // Descriptions here are English-only on purpose: they mirror what GitHub
-  // shows for each repo, and GitHub's own field isn't translated either.
+  // Localized descriptions win over GitHub's English-only field; the
+  // fallback is what renders before (or instead of) the API answering.
   repos: [
     {
       slug: "zipr",
       title: "Zipr",
       // GitHub has no description for this repo; text taken from its README.
-      fallbackDescription:
-        "URL shortener backend built with Fastify, TypeScript, Prisma and SQLite. Short codes are derived from the database id via Base62 encoding.",
+      fallbackDescription: {
+        en: "URL shortener backend built with Fastify, TypeScript, Prisma and SQLite. Short codes are derived from the database id via Base62 encoding.",
+        pt: "Backend de encurtador de URLs com Fastify, TypeScript, Prisma e SQLite. Os códigos curtos são derivados do id no banco via codificação Base62.",
+      },
     },
     {
       slug: "dsa-lab-grader",
       title: "DSA Lab Grader",
-      fallbackDescription:
-        "Auto-corrector built while teaching assistant for an Algorithms and Data Structures course. Combines automation and AI API calls into a correction pipeline, with a generic interface that adapts to new labs.",
+      fallbackDescription: {
+        en: "Auto-corrector built while teaching assistant for an Algorithms and Data Structures course. Combines automation and AI API calls into a correction pipeline, with a generic interface that adapts to new labs.",
+        pt: "Corretor automático criado durante a monitoria de Algoritmos e Estruturas de Dados. Combina automação e chamadas a APIs de IA num pipeline de correção, com interface genérica que se adapta a novos laboratórios.",
+      },
     },
     {
       slug: "clash-of-clans-bot",
       title: "Clash of Clans Bot",
-      fallbackDescription:
-        "Automation bot that uses image matching and a behavior tree to autonomously manage and upgrade a Clash of Clans account.",
+      fallbackDescription: {
+        en: "Automation bot that uses image matching and a behavior tree to autonomously manage and upgrade a Clash of Clans account.",
+        pt: "Bot de automação que usa correspondência de imagens e uma árvore de comportamento para gerenciar e evoluir uma conta de Clash of Clans de forma autônoma.",
+      },
     },
     {
       slug: "uncertainty-propagation-calculator",
       title: "Uncertainty Propagation Calculator",
-      fallbackDescription:
-        "Web app that evaluates mathematical expressions over measured values and their uncertainties, returning the result with propagated error, a history of expressions and copyable output.",
+      // GitHub guesses CSS; the app logic (main.js/math.js) is JavaScript.
+      language: "JavaScript",
+      fallbackDescription: {
+        en: "Web app that evaluates mathematical expressions over measured values and their uncertainties, returning the result with propagated error, a history of expressions and copyable output.",
+        pt: "Aplicação web que avalia expressões matemáticas com valores medidos e suas incertezas, retornando o resultado com erro propagado, histórico de expressões e saída copiável.",
+      },
     },
     {
       slug: "chess-game",
       title: "Chess Game",
-      fallbackDescription:
-        "Chess game with a graphical interface built using SFML in C++ (2023).",
+      fallbackDescription: {
+        en: "Chess game with a graphical interface built using SFML in C++ (2023).",
+        pt: "Jogo de xadrez com interface gráfica feito em C++ com SFML (2023).",
+      },
     },
     {
-      slug: "c-minus-compiler",
-      title: "c-minus-compiler",
+      // The slug must match the repo name exactly, or the API lookup misses
+      // and the card renders empty.
+      slug: "c-minus-compiler-from-scratch",
+      title: "C-Minus Compiler",
+      language: "C++",
+      fallbackDescription: {
+        en: "A C- compiler built from scratch in C++ — lexer, parser and code generation.",
+        pt: "Um compilador de C- construído do zero em C++ — analisador léxico, sintático e geração de código.",
+      },
     },
   ] satisfies RepoConfig[],
 } as const;

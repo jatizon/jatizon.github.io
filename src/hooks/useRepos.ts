@@ -24,6 +24,7 @@ function fallbackRepo(config: RepoConfig): Repo {
   return {
     ...config,
     description: config.description ?? config.fallbackDescription,
+    language: config.language,
     title: config.title ?? prettify(config.slug),
     url: `https://github.com/${site.githubUser}/${config.slug}`,
   };
@@ -32,18 +33,24 @@ function fallbackRepo(config: RepoConfig): Repo {
 function mergeRepo(config: RepoConfig, data: GitHubRepo): Repo {
   return {
     ...fallbackRepo(config),
-    // An explicit override wins; otherwise GitHub's text, then the fallback.
+    // An explicit override wins; then the localized fallback (GitHub's own
+    // description is English-only, so it would leak into the PT page);
+    // GitHub's text, wrapped for both languages, is the last resort.
     description:
-      config.description ?? data.description ?? config.fallbackDescription,
+      config.description ??
+      config.fallbackDescription ??
+      (data.description
+        ? { en: data.description, pt: data.description }
+        : undefined),
     url: data.html_url,
-    language: data.language ?? undefined,
+    language: config.language ?? data.language ?? undefined,
     stars: data.stargazers_count,
     topics: data.topics?.length ? data.topics : undefined,
     homepage: data.homepage || undefined,
   };
 }
 
-const CACHE_KEY = "repos-cache-v1";
+const CACHE_KEY = "repos-cache-v2";
 
 /** Last good API answer, so a rate-limited visit still shows real data. */
 function readCache(): Repo[] | null {
@@ -60,7 +67,8 @@ function readCache(): Repo[] | null {
       return {
         ...repo,
         description:
-          config.description ?? repo.description ?? config.fallbackDescription,
+          config.description ?? config.fallbackDescription ?? repo.description,
+        language: config.language ?? repo.language,
       };
     });
   } catch {

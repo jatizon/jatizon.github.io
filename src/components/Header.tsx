@@ -26,7 +26,7 @@ export function Header() {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="text-sm text-stone-400 transition hover:text-accent-soft"
+              className="text-sm text-stone-300 transition hover:text-accent-soft"
             >
               {section.label}
             </a>
