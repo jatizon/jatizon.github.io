@@ -8,7 +8,7 @@ function SkillGroupBlock({ group }: { group: SkillGroup }) {
 
   return (
     <div>
-      <p className="text-xs font-medium text-stone-400 uppercase">{label}</p>
+      <p className="text-xs font-medium text-stone-300 uppercase">{label}</p>
       <p className="mt-1.5 text-sm text-stone-300">{group.items.join(" · ")}</p>
     </div>
   );

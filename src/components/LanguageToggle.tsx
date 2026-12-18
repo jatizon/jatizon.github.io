@@ -27,7 +27,7 @@ export function LanguageToggle() {
             className={
               lang === option
                 ? "text-accent-soft underline underline-offset-4"
-                : "text-stone-400 hover:text-stone-100"
+                : "text-stone-300 hover:text-stone-100"
             }
           >
             {option.toUpperCase()}

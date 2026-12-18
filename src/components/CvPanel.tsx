@@ -27,7 +27,7 @@ export function CvPanel() {
       <h2 id="cv-heading" className="font-display text-xl font-semibold">
         {t("cvHeading")}
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-stone-400">{t("cvDescription")}</p>
+      <p className="mt-2 text-sm leading-relaxed text-stone-300">{t("cvDescription")}</p>
 
       {/* Static first-page render; `npm run cv:preview` regenerates it. */}
       <button
@@ -62,12 +62,12 @@ export function CvPanel() {
         href={cvFile}
         target="_blank"
         rel="noreferrer noopener"
-        className="mt-2 block text-sm text-stone-400 underline underline-offset-4 hover:text-accent-soft"
+        className="mt-2 block text-sm text-stone-300 underline underline-offset-4 hover:text-accent-soft"
       >
         {t("cvOpenNewTab")}
       </a>
 
-      <p className="mt-5 border-t border-stone-800 pt-4 text-xs text-stone-400">
+      <p className="mt-5 border-t border-stone-800 pt-4 text-xs text-stone-300">
         {t("cvLastUpdated")}{" "}
         <time dateTime={site.cv.updated}>
           {new Date(`${site.cv.updated}T00:00:00`).toLocaleDateString(

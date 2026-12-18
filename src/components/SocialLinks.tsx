@@ -12,8 +12,9 @@ export function SocialLinks() {
           <a
             key={social.label}
             href={social.href}
-            target="_blank"
-            rel="noreferrer noopener"
+            {...(social.href.startsWith("http")
+              ? { target: "_blank", rel: "noreferrer noopener" }
+              : {})}
             aria-label={social.label}
             title={social.label}
             style={{ "--brand": brandColors[social.icon] } as CSSProperties}
